@@ -2,6 +2,7 @@ import "server-only";
 import { cache } from "react";
 import * as mock01 from "./mock-01/questions.js";
 import * as sqlDsa2 from "./sql-dsa-2/paper";
+import * as sqlDsa3 from "./sql-dsa-3/paper";
 import { cmd, parse, values } from "@/lib/kv";
 import type { Mcq, PaperConfig, PublicPaper, Set1Result, Set2Q, TestCase } from "@/lib/types";
 
@@ -53,6 +54,14 @@ const BUILTIN: Record<string, Paper> = {
     config: sqlDsa2.CONFIG,
     set1: [],
     set2: sqlDsa2.SET2,
+    gradeSet1: (answers) => grader([], 1, 0)(answers),
+    builtin: true,
+  },
+  "sql-dsa-3": {
+    id: "sql-dsa-3",
+    config: sqlDsa3.CONFIG,
+    set1: [],
+    set2: sqlDsa3.SET2,
     gradeSet1: (answers) => grader([], 1, 0)(answers),
     builtin: true,
   },
